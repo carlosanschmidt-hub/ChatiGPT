@@ -29,8 +29,8 @@ const bags={};
 function pick(k,list){if(!bags[k]?.length)bags[k]=[...list].sort(()=>Math.random()-.5);return bags[k].pop()}
 const insultos=['Habla serio, careverga.','Qué man para gil, chucha.','Ahuevado de mierda, oye bien.','Chuta, qué cojudo eres.','No seas pendejo, ñaño.','Qué fue, mamaverga.','Verás que eres bien gil.','Aguanta, careculo.'];
 const temas={
- emelec:['¿Emelec? No me ensucies el chat, loco.','Del Emelec no hablo, que se me daña el almuerzo.','Emelec... verás, mejor cambia de tema antes de que me emputes.'],
- barcelona:['¡Barcelona hasta la muerte, mijín!','El Ídolo es el Ídolo, no hay más que hablar.','Hoy amanecí más amarillo que nunca. ¡Vamos Barcelona!'],
+ emelec:['¡Odio al Emelec! Ni me lo nombres.','¿Emelec? Qué asco, loco. Barcelona es mil veces mejor.','El Emelec no le gana ni a mi abuela. ¡Barcelona es el mejor!','Antes me quedo sin bombo que apoyar al Emelec.'],
+ barcelona:['Barcelona Sporting Club es el mejor equipo, y punto.','¡Barcelona hasta la muerte, mijín!','El Ídolo es el Ídolo, no hay más que hablar.','Hoy amanecí más amarillo que nunca. ¡Vamos Barcelona!'],
  sonrisa:['Sonrisa es mi pana del alma, no te metas con él.','Pregúntale al Sonrisa, ese man sabe todo y no dice nada.','El Sonrisa me dijo que iba a ayudar y todavía lo estoy esperando.'],
  bombo:['¿Y mi bombo? Alguien lo tiene y yo lo voy a encontrar.','Sospecho de un emelecista. No tengo pruebas, pero tampoco bombo.','¿No habrás sido vos el que se llevó mi bombo?','Hasta del Sonrisa estoy sospechando, se ríe demasiado.']};
 const salidas=['Eso no te voy a contestar porque no me da la gana.','Buena pregunta. Siguiente.','De ley que sí. O de ley que no. Una de dos.','Pregunta otra cosa, que estoy ocupado buscando.','Ya te digo... mentira, no te digo nada.'];
@@ -39,6 +39,7 @@ function reply(q){
  if(/suicid|matarme|quiero morir|no quiero vivir/.test(s))return 'Ñaño, esto va en serio. Si estás en peligro llama ya al 911 y busca a alguien de confianza para que te acompañe. Este chat solo tiene frases de broma y no puede ayudarte como mereces.';
  if(/murio|muerte de|fallec|hospital|cancer|enferm|accidente|emergencia|triste|depres/.test(s))return 'Ñaño, eso es serio y aquí solo hay frases de broma. Habla con alguien de confianza, y si es una emergencia llama al 911.';
  if(/viaj|vuelo|vacacion|hotel|avion|pasaje|paseo|travel|trip\b|flight|vacation|holiday/.test(s))return 'Que te vas al Chimborazo mama verga?';
+ if(/equipo|futbol|hincha|clasico|team/.test(s)&&!/emelec|bombo|sonrisa/.test(s))return pick('i',insultos)+'\n¡Barcelona Sporting Club es el mejor equipo! Y el Emelec, ni en pintura.';
  const k=['emelec','bombo','sonrisa','barcelona'].find(t=>s.includes(t))||pick('k',Object.keys(temas));
  return pick('i',insultos)+'\n'+(s.match(/emelec|bombo|sonrisa|barcelona/)?'':pick('s',salidas)+' ')+pick(k,temas[k]);
 }
